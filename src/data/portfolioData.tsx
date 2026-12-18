@@ -93,41 +93,40 @@ export const workExperienceData: WorkExperienceItem[] = [
   {
     company: 'Commvault',
     role: 'Global Partner Marketing Intern',
-    period: 'May 2026 - Present',
+    period: 'May 2026 – Present',
     link: 'https://www.commvault.com',
     isIntern: true,
     description: [
-      'Conceived and built an AI-driven global audit platform to evaluate partner brand representation, pinpoint enablement gaps, and deliver customized partner guides.',
-      'Architected a global partner enablement library for the resilience portfolio, producing localized playbooks, technical documentation, and executive briefs across international markets.',
-      'Designed the onboarding nurture track for new partner portal users and optimized platform workflows to drive partner adoption and engagement.',
+      'Built an AI-driven compliance review framework that guided partners to update their messaging, strengthening global brand alignment and market positioning.',
+      'Consolidated global events, marketing activity, and spend into a unified dashboard, giving leadership a single view to evaluate performance and prioritize areas for improvement.',
+      'Developed partner onboarding and enablement resources supporting data protection and cyber-resilience offerings, equipping partners to reach and engage customers more effectively.',
     ],
   },
   {
     company: 'Thales',
     role: 'Inside Sales – Cybersecurity Solutions',
-    period: '2022 – 2025',
+    period: 'Nov 2022 – Jul 2025',
     link: 'https://www.thalesgroup.com',
     description: [
-      'Drove IAM renewal revenue growth across the META region by executing targeted messaging and value-driven positioning.',
-      'Partnered with marketing, product, and technical teams to translate customer insights into high-impact GTM campaigns.',
-      'Built Salesforce and Power BI dashboards to optimize pipeline analytics and maintain high-accuracy sales forecasting.',
-      'Awarded at Sales Kickoff 2025 for outstanding contribution to team performance and collaboration.',
+      'Advised enterprise organizations on IAM, authentication, and data protection, translating complex security requirements into tailored solutions that strengthened account retention and long-term growth.',
+      'Partnered with pre-sales engineering, product, and strategy teams to turn client insights into sharper solution architectures, positioning, and market alignment.',
+      'Recognized at the Thales Sales Kickoff (Feb 2025) for high-impact contributions across the organization.',
     ],
   },
   {
     company: 'Beta Information Technology',
     role: 'Account Manager – Cybersecurity Solutions',
-    period: '2021 – 2022',
+    period: 'Mar 2021 – Nov 2022',
     link: 'https://www.betait.net',
     description: [],
     roles: [
       {
         role: 'Account Manager – Cybersecurity Solutions',
-        period: '2021 – 2022',
+        period: 'Mar 2021 – Nov 2022',
         description: [
-          'Managed 15+ high-value enterprise accounts, orchestrating tailored cybersecurity and data infrastructure solutions.',
-          'Conducted competitive and market research to inform GTM execution and consistently drive quota attainment.',
-          'Led cross-functional alignment across vendors, distributors, and technical teams to accelerate deal delivery.',
+          'Led consultative discussions across 15+ enterprise clients, analyzing infrastructure pain points to help them prioritize cybersecurity and data-infrastructure investments.',
+          'Coordinated vendors, distributors, and technical teams to scope tailored solutions, aligning delivery to each organization\'s environment.',
+          'Translated competitive and threat-landscape research into actionable go-to-market insights, helping sharpen enterprise positioning and solution focus.',
         ],
       },
       {
@@ -135,7 +134,7 @@ export const workExperienceData: WorkExperienceItem[] = [
         period: 'Jun 2020 – Aug 2020',
         isIntern: true,
         description: [
-          'Analyzed emerging threat landscapes and cybersecurity trends, delivering weekly strategic insights to executive leadership to guide portfolio decisions.',
+          'Distilled emerging cybersecurity threats and industry trends into weekly executive briefings, giving leadership timely visibility to inform strategic decisions.',
         ],
       },
     ],
@@ -548,10 +547,10 @@ export interface BookRecommendation {
 }
 
 export const currentlyReading = {
-  title: 'Rejection',
-  author: 'Tony Tulathimutte',
-  coverUrl: 'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1757697215l/199635125.jpg',
-  goodreadsUrl: 'https://www.goodreads.com/book/show/199635125',
+  title: 'Why Nations Fail: The Origins of Power, Prosperity, and Poverty',
+  author: 'Daron Acemoğlu',
+  coverUrl: 'https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1348987396l/12158480.jpg',
+  goodreadsUrl: 'https://www.goodreads.com/book/show/12158480',
 }
 
 export const bookRecommendations: BookRecommendation[] = [
