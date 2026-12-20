@@ -9,6 +9,7 @@ interface Project {
   description: string | JSX.Element
   link?: string
   linkText?: string
+  extraLinks?: { href: string; text: string }[]
   posts?: BehindTheBuildPost[]
   tags?: string[]
 }
@@ -24,6 +25,7 @@ const getProjectTags = (title: string): string[] => {
     'Machine Learning': ['Machine Learning', 'Digital Twins'],
     'Human-Computer Interaction': ['Human-Computer Interaction', 'UX'],
     'OptiSecure': ['NYU VIP', 'Security', 'Research'],
+    'Logging Is the Reason We Go': ['Consumer Insights', 'Research', 'Marketing'],
   }
   
   for (const [key, tags] of Object.entries(tagMap)) {
@@ -50,11 +52,12 @@ const Projects = () => {
   
   // Custom order for Projects category
   const projectOrder: Record<string, number> = {
-    'OptiSecure': 1,
-    'AI-First GTM Engineering': 2,
-    'Economic Analysis': 3,
-    'Sentiment': 4,
-    'ReSKUe': 5,
+    'Logging Is the Reason We Go': 1,
+    'OptiSecure': 2,
+    'AI-First GTM Engineering': 3,
+    'Economic Analysis': 4,
+    'Sentiment': 5,
+    'ReSKUe': 6,
   }
 
   // Convert data file projects to component format
@@ -69,18 +72,23 @@ const Projects = () => {
     }
     
     // Construct PDF links with base URL if they're PDFs
-    let link = proj.link
-    if (proj.link && proj.link.startsWith('/pdfs/')) {
-      // Remove leading slash and prepend BASE_URL
-      link = `${import.meta.env.BASE_URL}pdfs/${proj.link.replace(/^\/pdfs\//, '')}`
+    const withBase = (href?: string) => {
+      if (href && href.startsWith('/pdfs/')) {
+        return `${import.meta.env.BASE_URL}pdfs/${href.replace(/^\/pdfs\//, '')}`
+      }
+      return href
     }
-    
+
     return {
       title: proj.title,
       category: proj.category,
       description,
-      link,
+      link: withBase(proj.link),
       linkText: proj.linkText,
+      extraLinks: proj.extraLinks?.map((item) => ({
+        ...item,
+        href: withBase(item.href) || item.href,
+      })),
       posts: proj.posts,
     }
   })
@@ -282,6 +290,23 @@ className={`px-6 py-3 rounded-full font-light transition-all duration-300 focus-
                   <FaExternalLinkAlt />
                   <span>{selectedProject.linkText || 'View Project'}</span>
                 </a>
+              )}
+
+              {selectedProject.extraLinks && selectedProject.extraLinks.length > 0 && (
+                <div className="mt-3 flex flex-col gap-2">
+                  {selectedProject.extraLinks.map((item) => (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-accent-blue hover:text-accent-blue-hover transition-colors font-light focus-ring"
+                    >
+                      <FaExternalLinkAlt />
+                      <span>{item.text}</span>
+                    </a>
+                  ))}
+                </div>
               )}
             </motion.div>
           </motion.div>

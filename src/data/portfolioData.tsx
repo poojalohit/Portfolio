@@ -168,10 +168,25 @@ export interface ProjectItem {
   description: string | (() => React.ReactElement)
   link?: string
   linkText?: string
+  extraLinks?: { href: string; text: string }[]
   posts?: BehindTheBuildPost[]
 }
 
 export const projectsData: ProjectItem[] = [
+  {
+    title: 'Logging Is the Reason We Go: How Experience-Logging Apps Change Why We Consume',
+    category: 'Projects',
+    description:
+      'A consumer-insights white paper on how logging apps like Letterboxd, Beli, Strava and Spotify Wrapped change why people seek out experiences, with a four-mindset framework and growth-versus-retention recommendations for product and marketing leaders.',
+    link: '/pdfs/Logging Is the Reason We Go Whitepaper.pdf',
+    linkText: 'View the white paper',
+    extraLinks: [
+      {
+        href: '/pdfs/Logging Is the Reason We Go Presentation.pdf',
+        text: 'View the presentation',
+      },
+    ],
+  },
   {
     title: 'Machine Learning Algorithms',
     category: 'Published Work',
