@@ -7,6 +7,7 @@ interface Project {
   title: string
   category: 'Published Work' | 'Projects' | 'Initiatives'
   description: string | JSX.Element
+  cardDescription?: string
   link?: string
   linkText?: string
   extraLinks?: { href: string; text: string }[]
@@ -83,6 +84,7 @@ const Projects = () => {
       title: proj.title,
       category: proj.category,
       description,
+      cardDescription: proj.cardDescription,
       link: withBase(proj.link),
       linkText: proj.linkText,
       extraLinks: proj.extraLinks?.map((item) => ({
@@ -171,9 +173,11 @@ className={`px-6 py-3 rounded-full font-light transition-all duration-300 focus-
                       {project.title}
                     </h3>
                     <p className="text-text-secondary text-sm line-clamp-3">
-                      {typeof project.description === 'string'
-                        ? project.description
-                        : 'Click to view details...'}
+                      {project.cardDescription
+                        ? project.cardDescription
+                        : typeof project.description === 'string'
+                          ? project.description
+                          : 'Click to view details...'}
                     </p>
                   </div>
                   

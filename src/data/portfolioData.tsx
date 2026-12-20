@@ -166,6 +166,7 @@ export interface ProjectItem {
   title: string
   category: 'Published Work' | 'Projects' | 'Initiatives'
   description: string | (() => React.ReactElement)
+  cardDescription?: string
   link?: string
   linkText?: string
   extraLinks?: { href: string; text: string }[]
@@ -204,6 +205,8 @@ export const projectsData: ProjectItem[] = [
   {
     title: 'OptiSecure: Helping CISOs Optimize Budget Spend',
     category: 'Projects',
+    cardDescription:
+      'NYU Vertically Integrated Project research and implementation on helping CISOs optimize cybersecurity budget spend, with a public whitepaper and interactive dashboard.',
     description: () => (
       <div className="space-y-3">
         <p>
@@ -236,6 +239,8 @@ export const projectsData: ProjectItem[] = [
   {
     title: 'ReSKUe: Reducing Retail Food Waste with AI',
     category: 'Projects',
+    cardDescription:
+      'A 24-hour product management case competition project that helps retailers recover revenue from produce nearing expiration, either with AI markdown suggestions or by arranging pickup with local donation partners.',
     description: () => (
       <div className="space-y-3">
         <p>
@@ -255,6 +260,8 @@ export const projectsData: ProjectItem[] = [
   {
     title: 'Economic Analysis: How AI and M&As are Forcing a New Business Model for Cybersecurity Vendors',
     category: 'Projects',
+    cardDescription:
+      'A strategic analysis of how AI and M&As are pushing the US cybersecurity software industry from fragmented best-of-breed tools toward integrated National Champion platforms.',
     description: () => (
       <div className="space-y-4">
         <p>
@@ -292,6 +299,8 @@ export const projectsData: ProjectItem[] = [
   {
     title: 'My Framework: AI-First GTM Engineering',
     category: 'Projects',
+    cardDescription:
+      'A GTM engineering framework for AI-driven automation across the revenue pipeline, from signal generation through scoring, enrichment, routing, outreach, and CRM feedback loops.',
     description: () => (
       <div className="space-y-4">
         <p>
@@ -311,6 +320,8 @@ export const projectsData: ProjectItem[] = [
   {
     title: 'Social Media Sentiment Analysis using ML Models',
     category: 'Projects',
+    cardDescription:
+      'An analysis of 732 social media posts across Twitter, Instagram, and Facebook on how sentiment, platform, and posting behavior shape audience engagement for GTM and marketing teams.',
     description: () => (
       <div className="space-y-4">
         <p>
